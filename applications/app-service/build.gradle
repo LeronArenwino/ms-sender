@@ -5,6 +5,14 @@ dependencies {
     implementation project(':usecase')
     implementation project(':async-event-bus')
     implementation 'org.springframework.boot:spring-boot-starter'
+
+    // AWS SDK dependencies for Secrets Manager
+    implementation 'com.github.bancolombia:aws-secrets-manager-async:4.4.33'
+    implementation 'software.amazon.awssdk:regions'
+
+    // Reactive dependencies for RabbitMQ
+    implementation 'org.reactivecommons:async-commons-rabbit-starter:5.4.1'
+
     runtimeOnly('org.springframework.boot:spring-boot-devtools')
     testImplementation 'com.tngtech.archunit:archunit:1.4.0'
     testImplementation 'com.fasterxml.jackson.core:jackson-databind'
@@ -24,4 +32,3 @@ bootJar {
     // Sets output jar name
     archiveFileName = "${project.getParent().getName()}.${archiveExtension.get()}"
 }
-
